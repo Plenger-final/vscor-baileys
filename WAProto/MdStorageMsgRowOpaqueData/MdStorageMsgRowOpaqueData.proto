@@ -63,6 +63,13 @@ message MsgOpaqueData {
     optional string qrUrl = 62;
     optional MusicData musicData = 63;
     optional string pollAddedOptionName = 64;
+    optional string sharableEventInviteStatus = 65;
+    optional string sharableEventInviteLocationName = 66;
+    optional string sharableEventInviteCoverImageHandle = 67;
+    optional int64 sharableEventInviteLastUpdatedTsUsec = 68;
+    optional ReportingTokenContentInfo reportingTokenContentInfo = 69;
+    optional bool pollShuffleOptions = 70;
+    optional OpeningEncryptionNoticeOrigin openingEncryptionNoticeOrigin = 71;
     message EventLocation {
         optional double degreesLatitude = 1;
         optional double degreesLongitude = 2;
@@ -105,6 +112,11 @@ message MsgOpaqueData {
             }
         }
     }
+    enum OpeningEncryptionNoticeOrigin {
+        UNKNOWN = 0;
+        WEB = 1;
+        OMITTED_HISTORY = 2;
+    }
     enum PollContentType {
         UNKNOWN = 0;
         TEXT = 1;
@@ -116,6 +128,7 @@ message MsgOpaqueData {
         optional string addOptionMsgKey = 3;
         optional uint32 localId = 4;
         optional uint32 addOptionMsgT = 5;
+        optional uint32 authoredIndex = 6;
     }
     enum PollType {
         POLL = 0;
@@ -127,6 +140,10 @@ message MsgOpaqueData {
     }
     message PollVotesSnapshot {
         repeated MsgOpaqueData.PollVoteSnapshot pollVotes = 1;
+    }
+    message ReportingTokenContentInfo {
+        optional bytes content = 1;
+        optional uint32 version = 2;
     }
 }
 
